@@ -9,13 +9,14 @@
     "start": "next start",
     "type-check": "tsc --noEmit",
     "lint": "eslint .",
-    "test:client": "node scripts/test-client.mjs"
+    "test:client": "node scripts/test-client.mjs",
+    "test:transport": "node --test tests/transport.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.0.0",
     "mcp-handler": "^2.0.0",
     "next": "^15.2.6",
-    "postgres": "^3.4.9",
+    "postgres": "4.2.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "zod": "^4.2.0"
@@ -28,10 +29,11 @@
     "@types/react": "^19",
     "eslint": "^9",
     "eslint-config-next": "^15.2.6",
-    "typescript": "^5"
+    "typescript": "^5",
+    "undici": "8.14.1"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24.5.0"
   },
   "packageManager": "pnpm@10.34.4"
 }

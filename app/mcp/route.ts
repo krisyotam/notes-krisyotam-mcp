@@ -1,6 +1,7 @@
 import { createMcpHandler } from "mcp-handler";
 import postgres from "postgres";
 import { z } from "zod";
+import { databaseOptions } from "../../lib/database-policy.mjs";
 
 export const runtime = "nodejs";
 
@@ -41,11 +42,10 @@ function getDatabase() {
     throw new Error("NOTES_DATABASE_URL is not configured");
   }
 
-  database ??= postgres(connectionString, {
-    max: 1,
-    idle_timeout: 20,
-    connect_timeout: 10,
-  });
+  database ??= postgres(
+    connectionString,
+    databaseOptions(connectionString, process.env.PGPASSWORD || ""),
+  );
 
   return database;
 }
